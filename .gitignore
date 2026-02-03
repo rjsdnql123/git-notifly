@@ -1,0 +1,17 @@
+# OMC / Claude
+.claude/
+.omc/
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+
+# Env
+.env
+.env.local
+
+# OS
+.DS_Store
