@@ -3,11 +3,11 @@ import { markAsRead } from '../../lib/github'
 import { getToken } from '../../lib/auth'
 import { useNotificationStore } from '../store/useNotificationStore'
 
-const TYPE_CONFIG: Record<NotificationType, { label: string; color: string; icon: string }> = {
-  pr: { label: 'PR', color: 'text-accent-pr border-accent-pr/30 bg-accent-pr/10', icon: '⬡' },
-  issue: { label: '이슈', color: 'text-accent-issue border-accent-issue/30 bg-accent-issue/10', icon: '◎' },
-  mention: { label: '멘션', color: 'text-accent-mention border-accent-mention/30 bg-accent-mention/10', icon: '💬' },
-  ci: { label: 'CI', color: 'text-accent-ci border-accent-ci/30 bg-accent-ci/10', icon: '✓' },
+const TYPE_CONFIG: Record<NotificationType, { label: string; color: string }> = {
+  pr: { label: 'PR', color: 'text-accent-pr border-accent-pr/30 bg-accent-pr/10' },
+  issue: { label: '이슈', color: 'text-accent-issue border-accent-issue/30 bg-accent-issue/10' },
+  mention: { label: '멘션', color: 'text-accent-mention border-accent-mention/30 bg-accent-mention/10' },
+  ci: { label: 'CI', color: 'text-accent-ci border-accent-ci/30 bg-accent-ci/10' },
 }
 
 function timeAgo(dateStr: string): string {

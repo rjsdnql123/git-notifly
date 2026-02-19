@@ -1,3 +1,35 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #30363d transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 4px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #30363d;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .notification-card {
+    @apply w-full text-left px-4 py-3 border-b border-border hover:bg-white/5 transition-colors flex items-start gap-3;
+  }
+  .badge {
+    @apply text-xs font-bold px-1.5 py-0.5 rounded border shrink-0;
+  }
+  .btn-primary {
+    @apply w-full py-2 text-sm bg-accent-pr hover:bg-purple-500 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg transition-colors font-medium;
+  }
+  .input-field {
+    @apply w-full px-3 py-2 text-sm bg-card border border-border rounded-lg focus:outline-none focus:border-accent-pr placeholder-gray-600 transition-colors;
+  }
+}
