@@ -2,6 +2,9 @@
 .claude/
 .omc/
 
+# 스펙 문서
+SPEC.md
+
 # Dependencies
 node_modules/
 
