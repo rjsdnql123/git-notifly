@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "GitHub Notify",
+  "name": "Notifly",
   "version": "0.1.0",
   "description": "GitHub 알림을 한눈에 확인하세요",
   "permissions": ["storage", "identity", "notifications", "alarms"],
