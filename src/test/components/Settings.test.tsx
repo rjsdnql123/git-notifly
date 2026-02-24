@@ -6,7 +6,6 @@ import Settings from '../../popup/components/Settings'
 vi.mock('../../lib/auth', () => ({
   saveToken: vi.fn().mockResolvedValue(undefined),
   clearAuth: vi.fn().mockResolvedValue(undefined),
-  launchOAuthFlow: vi.fn().mockResolvedValue('oauth_code'),
 }))
 vi.mock('../../lib/github', () => ({
   validateToken: vi.fn().mockResolvedValue('testuser'),
