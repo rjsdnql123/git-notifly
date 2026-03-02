@@ -39,12 +39,10 @@ export default function NotificationCard({ notification }: Props) {
     chrome.tabs.create({ url: htmlUrl })
   }
 
-  const isMerged = notification.reason === 'merged'
-
   return (
     <button
       onClick={handleClick}
-      className={`w-full text-left px-4 py-3 border-b border-border hover:bg-card/60 transition-colors flex items-start gap-3 ${!notification.unread || isMerged ? 'opacity-40' : ''}`}
+      className={`w-full text-left px-4 py-3 border-b border-border hover:bg-card/60 transition-colors flex items-start gap-3 ${!notification.unread ? 'opacity-40' : ''}`}
     >
       <span className={`mt-0.5 text-xs font-bold px-1.5 py-0.5 rounded border ${cfg.color} shrink-0`}>
         {cfg.label}

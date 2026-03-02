@@ -28,7 +28,9 @@ export async function fetchNotifications(token: string): Promise<GithubNotificat
     per_page: 50,
   })
 
-  return data.map((n) => ({
+  return data
+    .filter((n) => n.reason !== 'merged')
+    .map((n) => ({
     id: n.id,
     type: getType(n.reason, n.subject.type),
     title: n.subject.title,
