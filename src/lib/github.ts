@@ -40,6 +40,11 @@ export async function fetchNotifications(token: string): Promise<GithubNotificat
   }))
 }
 
+export async function markAllAsRead(token: string): Promise<void> {
+  const octokit = new Octokit({ auth: token })
+  await octokit.activity.markNotificationsAsRead()
+}
+
 export async function markAsRead(token: string, threadId: string): Promise<void> {
   const octokit = new Octokit({ auth: token })
   await octokit.activity.markThreadAsRead({ thread_id: Number(threadId) })

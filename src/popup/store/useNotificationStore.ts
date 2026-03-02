@@ -9,6 +9,7 @@ interface NotificationStore {
   setLoading: (loading: boolean) => void
   setError: (error: string | null) => void
   markRead: (id: string) => void
+  markAllRead: () => void
 }
 
 export const useNotificationStore = create<NotificationStore>((set) => ({
@@ -23,5 +24,9 @@ export const useNotificationStore = create<NotificationStore>((set) => ({
       notifications: state.notifications.map((n) =>
         n.id === id ? { ...n, unread: false } : n
       ),
+    })),
+  markAllRead: () =>
+    set((state) => ({
+      notifications: state.notifications.map((n) => ({ ...n, unread: false })),
     })),
 }))
