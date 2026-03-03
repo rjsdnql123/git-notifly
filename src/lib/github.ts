@@ -28,9 +28,7 @@ export async function fetchNotifications(token: string): Promise<GithubNotificat
     per_page: 50,
   })
 
-  return data
-    .filter((n) => n.reason !== 'merged')
-    .map((n) => ({
+  const items = data.map((n) => ({
     id: n.id,
     type: getType(n.reason, n.subject.type),
     title: n.subject.title,
@@ -39,7 +37,29 @@ export async function fetchNotifications(token: string): Promise<GithubNotificat
     updatedAt: n.updated_at,
     unread: n.unread,
     reason: n.reason,
+    subjectUrl: n.subject.url,
+    subjectType: n.subject.type,
   }))
+
+  const results = await Promise.allSettled(
+    items.map(async (n) => {
+      if (n.subjectType !== 'PullRequest' || !n.subjectUrl) return n
+      try {
+        const res = await fetch(n.subjectUrl, {
+          headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github+json' },
+        })
+        const pr = await res.json()
+        if (pr.merged || pr.state === 'closed') return null
+      } catch {
+        // 실패 시 그냥 표시
+      }
+      return n
+    })
+  )
+
+  return results
+    .filter((r): r is PromiseFulfilledResult<typeof items[0]> => r.status === 'fulfilled' && r.value !== null)
+    .map(({ value: { subjectUrl, subjectType, ...n } }) => n)
 }
 
 export async function markAllAsRead(token: string): Promise<void> {
