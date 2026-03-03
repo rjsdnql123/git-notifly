@@ -9,6 +9,11 @@ chrome.runtime.onInstalled.addListener(() => {
   poll()
 })
 
+chrome.runtime.onStartup.addListener(() => {
+  chrome.alarms.create(ALARM_NAME, { periodInMinutes: POLL_INTERVAL_MINUTES })
+  poll()
+})
+
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === ALARM_NAME) poll()
 })
