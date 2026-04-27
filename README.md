@@ -12,6 +12,12 @@ GitHub에 직접 접속하지 않아도 나에게 온 PR 리뷰 요청, 멘션, 
 
 ---
 
+## 📸 미리보기
+
+![Notifly 스크린샷](public/images/image.png)
+
+---
+
 ## ✨ 기능
 
 | 기능 | 설명 |
